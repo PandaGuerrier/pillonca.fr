@@ -44,8 +44,6 @@ services:
   pgsql:
     image: 'pgvector/pgvector:0.8.0-pg17'
     container_name: '${COMPOSE_PROJECT_NAME}_pgsql'
-    ports:
-      - '${DB_PORT:-5432}:5432'
     environment:
       PGPASSWORD: '${DB_PASSWORD:-secret}'
       POSTGRES_DB: '${DB_DATABASE:-default}'
@@ -64,8 +62,6 @@ services:
     image: 'redis:7-alpine'
     container_name: '${COMPOSE_PROJECT_NAME}_redis'
     restart: always
-    ports:
-      - '${REDIS_PORT:-6379}:6379'
     command: >
       sh -c "if [ -n \"$$REDIS_PASSWORD\" ]; then redis-server --requirepass $$REDIS_PASSWORD; else redis-server; fi"
     environment:
