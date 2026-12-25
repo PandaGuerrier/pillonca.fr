@@ -20,4 +20,5 @@ WORKDIR /app/apps/web/build
 
 EXPOSE 3333
 
-CMD ["node", "bin/server.js"]
+# The server only starts once the migrations have passed.
+CMD ["sh", "-c", "node ace migration:run --force && exec node bin/server.js"]
