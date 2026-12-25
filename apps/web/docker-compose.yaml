@@ -1,3 +1,6 @@
+# Without a name, Compose uses the folder ("web") and clashes with other projects.
+name: pillonca
+
 services:
   pgsql:
     container_name: '${COMPOSE_PROJECT_NAME}_pgsql'

@@ -1,7 +1,7 @@
 const SERVICES = [
   {
     title: 'Charpente et structures bois',
-    text: 'Pergolas, auvents de terrasse, abris voiture et kiosques. La charpente reste apparente, avec des poteaux et des liens en bois assemblés sur mesure.',
+    text: 'Pergolas, auvents de terrasse, abris voiture et kiosques. Je laisse la charpente apparente, avec des poteaux et des liens en bois assemblés sur mesure.',
   },
   {
     title: 'Abris et cabanes',
@@ -9,11 +9,11 @@ const SERVICES = [
   },
   {
     title: 'Terrasses et jardin',
-    text: 'Terrasses en bois, marches, ponts de jardin et tables d’extérieur, dessinés pour le terrain et ce qui s’y trouve déjà.',
+    text: 'Terrasses en bois, marches, ponts de jardin et tables d’extérieur, que je dessine pour le terrain et ce qui s’y trouve déjà.',
   },
   {
     title: 'Menuiserie et agencement',
-    text: 'Portes, escaliers, claustras, agencement intérieur et meubles en bois, fabriqués aux dimensions de la pièce.',
+    text: 'Portes, escaliers, claustras, agencement intérieur et meubles en bois, que je fabrique aux dimensions de la pièce.',
   },
 ]
 
@@ -26,8 +26,8 @@ export default function ServicesSection() {
             Charpente et menuiserie sur mesure
           </h2>
           <p className="mt-4 max-w-[36rem] text-pretty leading-7 text-muted-foreground">
-            Laurent Pillonca est artisan du bois en Charente-Maritime (17). Il réalise des ouvrages
-            en bois, dehors comme à l’intérieur.
+            Je suis artisan du bois en Charente-Maritime (17). Je réalise des ouvrages en bois,
+            dehors comme à l’intérieur.
           </p>
         </div>
 

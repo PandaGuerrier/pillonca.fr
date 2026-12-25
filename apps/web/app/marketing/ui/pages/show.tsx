@@ -10,7 +10,9 @@ import GallerySection from '#marketing/ui/components/gallery'
 import ServicesSection from '#marketing/ui/components/services'
 import ContactSection from '#marketing/ui/components/contact'
 import { Lightbox } from '#marketing/ui/components/lightbox'
+import { FloatingContact } from '#marketing/ui/components/floating_contact'
 import FooterSection from '#marketing/ui/components/footer'
+import { ServiceAreaMap } from '#marketing/ui/components/service_area_map'
 
 type PageProps = InertiaProps<{
   pictures: Data.Picture.Picture[]
@@ -49,9 +51,18 @@ export default function Page({ pictures }: PageProps) {
             <GallerySection pictures={others} onOpen={open} />
           ) : null}
           <ServicesSection />
-          <ContactSection />
         </main>
-        <FooterSection />
+        {/* The map runs behind the contact details and the footer links. */}
+        <div className="relative overflow-hidden border-t bg-muted">
+          <div className="pointer-events-none absolute inset-0 mx-auto max-w-7xl">
+            <ServiceAreaMap className="absolute -left-6 bottom-32 w-[528px] max-w-none md:bottom-20 lg:-top-[196px] lg:bottom-auto lg:left-auto lg:right-8 lg:w-[720px]" />
+          </div>
+          <div className="relative">
+            <ContactSection />
+            <FooterSection className="border-t-0 pb-16" />
+          </div>
+        </div>
+        <FloatingContact />
         <AnimatePresence>
           {openIndex !== null && (
             <Lightbox

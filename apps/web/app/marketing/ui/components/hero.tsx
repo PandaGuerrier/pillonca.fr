@@ -22,8 +22,9 @@ export default function HeroSection({ pictures, onOpen }: HeroSectionProps) {
       <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-[4fr_8fr]">
         <div className="flex flex-col">
           <p className="max-w-[36rem] text-pretty text-lg leading-7 text-muted-foreground">
-            Laurent Pillonca, charpentier et menuisier. Pergolas, auvents, abris, terrasses,
-            escaliers et meubles en bois sur mesure, avec devis gratuit.
+            Laurent Pillonca, je suis charpentier et menuisier. Je réalise des
+            pergolas, auvents, abris, terrasses, escaliers et meubles en bois sur mesure. Le devis
+            est offert.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a
