@@ -44,7 +44,13 @@ export default await Env.create(new URL('../', import.meta.url), {
   | Variables for configuring the drive package
   |----------------------------------------------------------
   */
-  DRIVE_DISK: Env.schema.enum(['fs'] as const),
+  DRIVE_DISK: Env.schema.enum(['fs', 's3'] as const),
+  S3_KEY: Env.schema.string.optionalWhen(process.env.DRIVE_DISK !== 's3'),
+  S3_SECRET: Env.schema.string.optionalWhen(process.env.DRIVE_DISK !== 's3'),
+  S3_REGION: Env.schema.string.optionalWhen(process.env.DRIVE_DISK !== 's3'),
+  S3_BUCKET: Env.schema.string.optionalWhen(process.env.DRIVE_DISK !== 's3'),
+  S3_ENDPOINT: Env.schema.string.optionalWhen(process.env.DRIVE_DISK !== 's3'),
+  CDN_URL: Env.schema.string.optional({ format: 'url' }),
 
   /*
   |----------------------------------------------------------
