@@ -17,10 +17,9 @@ import { Field, FieldLabel } from '@workspace/ui/components/field'
 import { FieldErrorBag } from '@workspace/ui/components/field-error-bag'
 import { Input } from '@workspace/ui/components/input'
 import { Progress } from '@workspace/ui/components/progress'
-import { ScrollArea } from '@workspace/ui/components/scroll-area'
 import { Textarea } from '@workspace/ui/components/textarea'
-import { Checkbox } from '@workspace/ui/components/checkbox'
-import { ImageIcon, UploadIcon } from 'lucide-react'
+import { Switch } from '@workspace/ui/components/switch'
+import { ImageIcon, RefreshCwIcon } from 'lucide-react'
 import { toast } from '@workspace/ui/hooks/use-toast'
 import { cn } from '@workspace/ui/lib/utils'
 
@@ -29,10 +28,13 @@ export interface Picture {
   title: string
   description: string | null
   isActive: boolean
+  isHero: boolean
   fileUrl: string | null
   createdAt: string
   updatedAt: string | null
 }
+
+const ACCEPTED_TYPES = ['image/png', 'image/jpeg', 'image/gif', 'image/webp']
 
 interface Props {
   open: boolean
@@ -43,17 +45,20 @@ interface Props {
 export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
   const isEdit = !!currentRow
   const fileInputRef = useRef<HTMLInputElement>(null)
+  const [dragging, setDragging] = useState(false)
   const [preview, setPreview] = useState<string | null>(currentRow?.fileUrl ?? null)
 
   const { data, setData, errors, post, put, progress, clearErrors, reset, processing } = useForm<{
     title: string
     description: string
     isActive: boolean
+    isHero: boolean
     file: File | null
   }>({
     title: currentRow?.title ?? '',
     description: currentRow?.description ?? '',
     isActive: currentRow?.isActive ?? true,
+    isHero: currentRow?.isHero ?? false,
     file: null,
   })
 
@@ -63,12 +68,18 @@ export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
     }
   }, [open, currentRow])
 
-  function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0] ?? null
+  function selectFile(file: File | undefined) {
+    if (!file) return
     setData('file', file)
-    if (file) {
-      setPreview(URL.createObjectURL(file))
-    }
+    clearErrors('file')
+    setPreview(URL.createObjectURL(file))
+  }
+
+  function handleDrop(e: React.DragEvent) {
+    e.preventDefault()
+    setDragging(false)
+    const file = e.dataTransfer.files[0]
+    if (file && ACCEPTED_TYPES.includes(file.type)) selectFile(file)
   }
 
   function handleSubmit(e: React.FormEvent) {
@@ -115,52 +126,60 @@ export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
           <DialogTitle>{isEdit ? 'Modifier la photo' : 'Ajouter une photo'}</DialogTitle>
           <DialogDescription>
             {isEdit
-              ? 'Modifiez les informations de la photo.'
-              : 'Ajoutez une nouvelle photo à la galerie.'}
+              ? 'Modifiez l’image, le texte ou la visibilité'
+              : 'Elle apparaîtra dans la galerie « Mes créations »'}
           </DialogDescription>
         </DialogHeader>
 
-        <ScrollArea className="max-h-[70vh]">
-          <form id="picture-form" onSubmit={handleSubmit} className="space-y-4 p-0.5">
-            {/* File upload zone */}
+        <div className="-mx-4 max-h-[72dvh] overflow-y-auto px-4 py-1">
+          <form id="picture-form" onSubmit={handleSubmit} className="space-y-5">
             <Field>
-              <FieldLabel>Image</FieldLabel>
+              <FieldLabel htmlFor="file">Image</FieldLabel>
               <button
+                id="file"
                 type="button"
                 onClick={() => fileInputRef.current?.click()}
+                onDragOver={(e) => {
+                  e.preventDefault()
+                  setDragging(true)
+                }}
+                onDragLeave={() => setDragging(false)}
+                onDrop={handleDrop}
                 className={cn(
-                  'relative w-full overflow-hidden rounded-lg border-2 border-dashed transition-colors',
-                  'hover:border-primary/60 hover:bg-primary/5',
-                  errors.file ? 'border-destructive' : 'border-border',
-                  preview ? 'h-52' : 'h-36'
+                  'relative h-44 overflow-hidden rounded-lg border bg-muted/40 outline-none transition-colors duration-150',
+                  'hover:bg-muted focus-visible:ring-3 focus-visible:ring-ring/50',
+                  !preview && 'border-dashed border-foreground/25',
+                  dragging && 'border-ring bg-muted',
+                  errors.file && 'border-destructive'
                 )}
               >
                 {preview ? (
-                  <img
-                    src={preview}
-                    alt="Aperçu"
-                    className="h-full w-full object-cover"
-                  />
+                  <>
+                    <img src={preview} alt="Aperçu" className="size-full object-contain" />
+                    <span className="absolute bottom-2 right-2 flex h-8 items-center gap-2 rounded-md border bg-popover px-3 text-sm font-medium">
+                      <RefreshCwIcon className="size-4" strokeWidth={1.5} />
+                      Changer l’image
+                    </span>
+                  </>
                 ) : (
-                  <div className="flex h-full flex-col items-center justify-center gap-2 text-muted-foreground">
-                    <ImageIcon className="size-8 opacity-50" />
-                    <span className="text-sm font-medium">Cliquer pour choisir une image</span>
-                    <span className="text-xs opacity-60">PNG, JPG, GIF, WebP — max 10 Mo</span>
-                  </div>
-                )}
-                {preview && (
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 transition-opacity hover:opacity-100">
-                    <UploadIcon className="size-6 text-white" />
-                    <span className="ml-2 text-sm font-medium text-white">Changer l'image</span>
-                  </div>
+                  <span className="flex h-full flex-col items-center justify-center gap-1">
+                    <ImageIcon className="mb-2 size-6 text-muted-foreground" strokeWidth={1.5} />
+                    <span className="text-sm font-medium">Choisir une image ou la déposer ici</span>
+                    <span className="text-sm text-muted-foreground">
+                      PNG, JPG, GIF ou WebP, 10 Mo maximum
+                    </span>
+                  </span>
                 )}
               </button>
               <input
                 ref={fileInputRef}
                 type="file"
-                accept="image/png,image/jpeg,image/gif,image/webp"
+                accept={ACCEPTED_TYPES.join(',')}
                 className="hidden"
-                onChange={handleFileChange}
+                onChange={(e) => {
+                  selectFile(e.target.files?.[0])
+                  e.target.value = ''
+                }}
               />
               <FieldErrorBag errors={errors} field="file" />
             </Field>
@@ -169,7 +188,7 @@ export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
               <FieldLabel htmlFor="title">Titre</FieldLabel>
               <Input
                 id="title"
-                placeholder="Nom de la réalisation"
+                placeholder="Pergola sur terrasse"
                 value={data.title}
                 onChange={(e) => setData('title', e.target.value)}
                 className={cn(errors.title && 'border-destructive')}
@@ -178,10 +197,13 @@ export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
             </Field>
 
             <Field>
-              <FieldLabel htmlFor="description">Description</FieldLabel>
+              <FieldLabel htmlFor="description">
+                Description
+                <span className="font-normal text-muted-foreground">facultatif</span>
+              </FieldLabel>
               <Textarea
                 id="description"
-                placeholder="Description optionnelle..."
+                placeholder="Essence de bois, dimensions, lieu"
                 rows={3}
                 value={data.description}
                 onChange={(e) => setData('description', e.target.value)}
@@ -190,22 +212,40 @@ export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
               <FieldErrorBag errors={errors} field="description" />
             </Field>
 
-            <Field className="flex flex-row items-center gap-3">
-              <Checkbox
+            <div className="divide-y rounded-lg border bg-muted/40">
+              <SwitchRow
                 id="isActive"
+                label="Visible sur le site"
+                hint={
+                  data.isActive
+                    ? 'Les visiteurs verront cette photo'
+                    : 'La photo reste masquée aux visiteurs'
+                }
                 checked={data.isActive}
-                onCheckedChange={(checked) => setData('isActive', !!checked)}
+                onChange={(isActive) =>
+                  setData((prev) => ({ ...prev, isActive, isHero: isActive && prev.isHero }))
+                }
               />
-              <FieldLabel htmlFor="isActive" className="cursor-pointer font-normal">
-                Visible sur le site
-              </FieldLabel>
-            </Field>
+              <SwitchRow
+                id="isHero"
+                label="Photo d’accueil"
+                hint={
+                  data.isHero
+                    ? 'En grand en haut du site, à la place de l’actuelle'
+                    : 'Sans photo choisie, le site affiche la plus récente'
+                }
+                checked={data.isHero}
+                onChange={(isHero) =>
+                  setData((prev) => ({ ...prev, isHero, isActive: isHero || prev.isActive }))
+                }
+              />
+            </div>
 
             {progress && (
               <Progress value={progress.percentage} max={100} className="h-1.5 w-full rounded" />
             )}
           </form>
-        </ScrollArea>
+        </div>
 
         <DialogFooter className="gap-y-2">
           <DialogClose asChild>
@@ -219,5 +259,36 @@ export function PictureActionDialog({ open, onOpenChange, currentRow }: Props) {
         </DialogFooter>
       </DialogContent>
     </Dialog>
+  )
+}
+
+function SwitchRow({
+  id,
+  label,
+  hint,
+  checked,
+  onChange,
+}: {
+  id: string
+  label: string
+  hint: string
+  checked: boolean
+  onChange: (checked: boolean) => void
+}) {
+  return (
+    <label htmlFor={id} className="flex cursor-pointer items-center justify-between gap-4 p-4">
+      <span>
+        <span className="block text-sm font-medium">{label}</span>
+        <span id={`${id}-hint`} className="mt-1 block text-sm text-muted-foreground">
+          {hint}
+        </span>
+      </span>
+      <Switch
+        id={id}
+        aria-describedby={`${id}-hint`}
+        checked={checked}
+        onCheckedChange={onChange}
+      />
+    </label>
   )
 }

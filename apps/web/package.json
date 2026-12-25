@@ -70,6 +70,7 @@
     "@adonisjs/vite": "^5.1.0",
     "@casl/ability": "^6.8.0",
     "@casl/react": "^5.0.1",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@inertiajs/react": "^2.3.18",
     "@jrmc/adonis-attachment": "^5.1.2",
     "@radix-ui/react-direction": "^1.1.1",

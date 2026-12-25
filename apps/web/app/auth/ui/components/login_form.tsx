@@ -15,7 +15,7 @@ export function LoginForm({ className }: { className?: string }) {
       {({ processing }) => (
         <>
           <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Connexion administrateur</h1>
+            <h1 className="font-display text-2xl font-medium">Connexion administrateur</h1>
             <p className="text-sm text-muted-foreground">Accès réservé aux administrateurs</p>
           </div>
 

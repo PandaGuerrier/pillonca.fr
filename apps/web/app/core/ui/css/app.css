@@ -1,3 +1,15 @@
 @import 'tailwindcss';
 @import '@workspace/ui/globals.css';
+@import '@fontsource-variable/bricolage-grotesque';
 @source "../../../**/*.{ts,tsx}";
+
+.atelier {
+  overflow-x: clip;
+}
+
+/* The public site stays light, even when the dashboard was left in dark mode. */
+html:has(.atelier),
+html:has(.atelier) body {
+  color-scheme: light;
+  background-color: #f7f4ee;
+}

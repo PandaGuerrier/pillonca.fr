@@ -1,6 +1,6 @@
 import type { SimpleTFunction } from '#common/ui/hooks/use_translation'
 
-import { ImageIcon, LogOut, Settings, Users } from 'lucide-react'
+import { ImageIcon, LayoutDashboard, LogOut, Settings, Users } from 'lucide-react'
 
 import type { NavMainItem, NavUserOptionsGroup } from '#common/ui/types/navigation'
 
@@ -29,6 +29,7 @@ export function getNavMain(t: SimpleTFunction): NavMainItem[] {
     {
       title: t('common.layout.navMain.dashboard'),
       url: '/dashboard',
+      icon: LayoutDashboard,
     },
     {
       title: t('common.layout.navMain.administration'),
@@ -40,7 +41,7 @@ export function getNavMain(t: SimpleTFunction): NavMainItem[] {
           subject: 'user',
         },
         {
-          title: 'Images',
+          title: 'Photos',
           url: '/dashboard/pictures',
           icon: ImageIcon,
           subject: 'user',

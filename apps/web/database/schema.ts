@@ -33,7 +33,7 @@ export class AuthAccessTokenSchema extends BaseModel {
 }
 
 export class PictureSchema extends BaseModel {
-  static $columns = ['createdAt', 'description', 'file', 'isActive', 'title', 'updatedAt', 'uuid'] as const
+  static $columns = ['createdAt', 'description', 'file', 'isActive', 'isHero', 'title', 'updatedAt', 'uuid'] as const
   $columns = PictureSchema.$columns
   @column.dateTime({ autoCreate: true })
   declare createdAt: DateTime
@@ -43,6 +43,8 @@ export class PictureSchema extends BaseModel {
   declare file: any | null
   @column()
   declare isActive: boolean
+  @column()
+  declare isHero: boolean
   @column()
   declare title: string
   @column.dateTime({ autoCreate: true, autoUpdate: true })

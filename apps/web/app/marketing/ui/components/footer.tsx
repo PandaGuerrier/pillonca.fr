@@ -1,27 +1,23 @@
 import { Link } from '@inertiajs/react'
+import { cn } from '@workspace/ui/lib/utils'
+import { FOCUS_RING } from '#marketing/ui/components/contact_info'
+
+const LINK = cn('rounded-md py-1 transition-colors duration-150 hover:text-foreground', FOCUS_RING)
 
 export default function FooterSection() {
   return (
-    <footer className="border-t border-white/5 py-6">
-      <div className="flex flex-col items-center gap-3 max-w-5xl mx-auto px-6">
-        <p className="text-xs text-white/20 tracking-widest uppercase">
-          © {new Date().getFullYear()} Laurent Pillonca
-        </p>
-        <nav className="flex items-center gap-1 text-xs text-white/30">
-          <Link
-            href="/mentions-legales"
-            className="hover:text-white/70 transition-colors px-2 py-1"
-          >
+    <footer className="border-t">
+      <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-8 text-sm text-muted-foreground md:flex-row md:items-center md:justify-between md:px-8">
+        <p>© {new Date().getFullYear()} Laurent Pillonca</p>
+        <nav className="flex flex-wrap gap-x-6 gap-y-2">
+          <Link href="/mentions-legales" className={LINK}>
             Mentions légales
           </Link>
-          <span className="text-white/10">•</span>
-          <Link
-            href="/politique-de-confidentialite"
-            className="hover:text-white/70 transition-colors px-2 py-1"
-          >
+          <Link href="/politique-de-confidentialite" className={LINK}>
             Politique de confidentialité
           </Link>
         </nav>
+        <p>Fait par Jules</p>
       </div>
     </footer>
   )

@@ -68,7 +68,7 @@ export default function AppLayout(props: AppLayoutProps) {
   const navUser = getNavUser(t)
 
   return (
-    <ThemeProvider defaultTheme="dark" storageKey="vite-ui-theme">
+    <ThemeProvider defaultTheme="light" storageKey="vite-ui-theme">
       <DirectionProvider>
         <LayoutProvider>
           <AbilityProvider>

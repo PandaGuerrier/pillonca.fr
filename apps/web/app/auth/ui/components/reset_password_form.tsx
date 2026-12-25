@@ -15,7 +15,7 @@ export function ResetPasswordForm({ token, className }: { token: string; classNa
       {({ processing }) => (
         <>
           <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">Reset your password</h1>
+            <h1 className="font-display text-2xl font-medium">Reset your password</h1>
             <p className="text-balance text-sm text-muted-foreground">
               Choose a new password for your account.
             </p>

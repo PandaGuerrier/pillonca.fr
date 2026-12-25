@@ -1,17 +1,14 @@
 import { Link } from '@adonisjs/inertia/react'
 
-import logo from '../images/logo.png'
+import { LogMark } from '#common/ui/components/log_mark'
 
 export function AppLogo() {
   return (
-    <Link route="marketing.show" prefetch className="flex items-center space-x-2">
-      <div className="flex aspect-square size-8 items-center justify-center">
-        <img src={logo} alt="Logo" className="size-8" />
-      </div>
-      <div className="ml-1 grid flex-1 text-left leading-tight text-sm">
-        <span className="font-semibold">Starter Kit</span>
-        <span className="text-muted-foreground text-xs">AdonisJS</span>
-      </div>
+    <Link route="marketing.show" prefetch className="flex items-center gap-3">
+      <span className="flex size-8 shrink-0 items-center justify-center">
+        <LogMark className="size-8!" />
+      </span>
+      <span className="font-display text-xl font-semibold leading-none">Pillonca</span>
     </Link>
   )
 }

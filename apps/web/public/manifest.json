@@ -1,11 +1,11 @@
 {
-  "name": "Laurent Pillonca — Menuisier Artisan",
+  "name": "Laurent Pillonca, charpentier en Charente-Maritime",
   "short_name": "Pillonca",
-  "description": "Menuisier artisan en Charente-Maritime. Création sur mesure en bois.",
+  "description": "Charpente et menuiserie bois sur mesure en Charente-Maritime.",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#000000",
-  "theme_color": "#000000",
+  "background_color": "#f7f4ee",
+  "theme_color": "#f7f4ee",
   "lang": "fr",
   "icons": [
     {

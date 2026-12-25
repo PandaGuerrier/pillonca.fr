@@ -26,7 +26,7 @@ export function ForgotPasswordForm({ className }: { className?: string }) {
       {({ processing }) => (
         <>
           <div className="flex flex-col items-center gap-2 text-center">
-            <h1 className="text-2xl font-bold">{t('auth.forgot_password.title')}</h1>
+            <h1 className="font-display text-2xl font-medium">{t('auth.forgot_password.title')}</h1>
             <p className="text-balance text-sm text-muted-foreground">
               {t('auth.forgot_password.description')}
             </p>

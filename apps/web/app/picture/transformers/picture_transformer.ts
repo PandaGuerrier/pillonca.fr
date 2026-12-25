@@ -6,7 +6,15 @@ export default class PictureTransformer extends BaseTransformer<Picture> {
     const picture = this.resource
 
     return {
-      ...this.pick(picture, ['uuid', 'title', 'description', 'isActive', 'createdAt', 'updatedAt']),
+      ...this.pick(picture, [
+        'uuid',
+        'title',
+        'description',
+        'isActive',
+        'isHero',
+        'createdAt',
+        'updatedAt',
+      ]),
       fileUrl: picture.file?.getVariant('webp')?.url ?? null,
     }
   }

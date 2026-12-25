@@ -1,7 +1,7 @@
 {
   "layout": {
     "navMain": {
-      "dashboard": "Dashboard",
+      "dashboard": "Tableau de bord",
       "administration": "Administration",
       "users": "Utilisateurs"
     },

@@ -1,31 +1,96 @@
 import type { Data } from '@generated/data'
-import { AnimatedPictures } from '#marketing/ui/components/animated-pictures'
-import { ParallaxScroll } from '#marketing/ui/components/parallax-pictures'
-import { MobileContact, DesktopContactFloat } from '#marketing/ui/components/contact'
+import { cn } from '@workspace/ui/lib/utils'
+import { CONTACT, FOCUS_RING } from '#marketing/ui/components/contact_info'
+
+type Picture = Data.Picture.Picture
 
 interface HeroSectionProps {
-  pictures: Data.Picture.Picture[]
+  /** The large photo, then the small one under the text. Either can be missing. */
+  pictures: Picture[]
+  onOpen: (picture: Picture) => void
 }
 
-export default function HeroSection({ pictures }: HeroSectionProps) {
+export default function HeroSection({ pictures, onOpen }: HeroSectionProps) {
+  const [main, second] = pictures
+
   return (
-    <section className="flex flex-col w-full items-center md:h-full">
-      {/* Titre */}
-      <h2 className="px-6 pt-6 pb-3 text-3xl font-bold max-w-5xl tracking-tight md:px-10 text-foreground w-full shrink-0">
-        Mes créations
-      </h2>
+    <section className="mx-auto max-w-7xl px-4 pb-12 pt-10 md:px-8 md:pb-16 md:pt-12">
+      <h1 className="font-display text-[10vw] font-medium leading-[0.98] tracking-[-0.03em] md:text-[4.25rem] lg:text-[5.5rem] xl:text-[7.5rem]">
+        Charpentier en <span className="whitespace-nowrap">Charente-Maritime</span>
+      </h1>
 
-      {/* Mobile */}
-      <div className="md:hidden flex flex-col items-center w-full px-3 pb-8">
-        <AnimatedPictures autoplay={true} pictures={pictures} />
-        <MobileContact />
-      </div>
+      <div className="mt-8 grid gap-8 md:mt-10 lg:grid-cols-[4fr_8fr]">
+        <div className="flex flex-col">
+          <p className="max-w-[36rem] text-pretty text-lg leading-7 text-muted-foreground">
+            Laurent Pillonca, charpentier et menuisier. Pergolas, auvents, abris, terrasses,
+            escaliers et meubles en bois sur mesure, avec devis gratuit.
+          </p>
+          <div className="mt-6 flex flex-wrap gap-3">
+            <a
+              href="#contact"
+              className={cn(
+                'flex h-12 items-center rounded-lg bg-primary px-5 font-medium text-primary-foreground transition-[background-color,transform] duration-150 hover:bg-primary/90 active:scale-[0.98]',
+                FOCUS_RING
+              )}
+            >
+              Demander un devis
+            </a>
+            <a
+              href={CONTACT.emailHref}
+              className={cn(
+                'flex h-12 items-center rounded-lg border bg-card px-5 font-medium transition-[background-color,transform] duration-150 hover:bg-muted active:scale-[0.98]',
+                FOCUS_RING
+              )}
+            >
+              Écrire un e-mail
+            </a>
+          </div>
 
-      {/* Desktop */}
-      <div className="hidden md:block w-full flex-1 min-h-0">
-        <ParallaxScroll pictures={pictures} />
-        <DesktopContactFloat />
+          {second && (
+            <HeroPhoto
+              picture={second}
+              onOpen={onOpen}
+              className="mt-8 hidden min-h-48 flex-1 lg:flex"
+            />
+          )}
+        </div>
+
+        {main && <HeroPhoto picture={main} onOpen={onOpen} priority className="aspect-[4/3]" />}
       </div>
     </section>
+  )
+}
+
+function HeroPhoto({
+  picture,
+  onOpen,
+  priority,
+  className,
+}: {
+  picture: Picture
+  onOpen: (picture: Picture) => void
+  priority?: boolean
+  className?: string
+}) {
+  return (
+    <figure className={cn('flex flex-col', className)}>
+      <button
+        type="button"
+        onClick={() => onOpen(picture)}
+        aria-label={`Agrandir la photo : ${picture.title}`}
+        className={cn('relative min-h-0 w-full flex-1 cursor-zoom-in rounded-xl', FOCUS_RING)}
+      >
+        <img
+          src={picture.fileUrl || ''}
+          alt={picture.title}
+          loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
+          className="absolute inset-0 size-full rounded-xl bg-muted object-cover"
+        />
+      </button>
+      <figcaption className="mt-3 text-sm leading-5 text-muted-foreground">
+        {picture.title}
+      </figcaption>
+    </figure>
   )
 }

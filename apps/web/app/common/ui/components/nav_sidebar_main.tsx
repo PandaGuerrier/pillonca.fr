@@ -1,4 +1,4 @@
-import { Link } from '@inertiajs/react'
+import { Link, usePage } from '@inertiajs/react'
 
 import { isSection, type NavMainItem } from '#common/ui/types/navigation'
 
@@ -19,6 +19,7 @@ export interface NavSidebarMainProps {
 
 export function NavSidebarMain({ items }: NavSidebarMainProps) {
   const abilities = useAbility()
+  const path = usePage().url.split('?')[0]
 
   return (
     <>
@@ -37,7 +38,11 @@ export function NavSidebarMain({ items }: NavSidebarMainProps) {
                 <SidebarMenu>
                   {visibleItems.map((subItem) => (
                     <SidebarMenuItem key={subItem.title}>
-                      <SidebarMenuButton asChild tooltip={subItem.title}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={subItem.url === path}
+                        tooltip={subItem.title}
+                      >
                         {subItem.url ? (
                           subItem.external ? (
                             <a href={subItem.url} target="_blank" rel="noopener noreferrer">
@@ -70,7 +75,7 @@ export function NavSidebarMain({ items }: NavSidebarMainProps) {
                 <SidebarGroupContent>
                   <SidebarMenu>
                     <SidebarMenuItem>
-                      <SidebarMenuButton asChild tooltip={item.title}>
+                      <SidebarMenuButton asChild isActive={item.url === path} tooltip={item.title}>
                         {item.url ? (
                           item.external ? (
                             <a href={item.url} target="_blank" rel="noopener noreferrer">

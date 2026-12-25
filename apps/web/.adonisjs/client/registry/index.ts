@@ -18,6 +18,12 @@ const routes = {
     tokens: [{"old":"/","type":0,"val":"/","end":""}],
     types: placeholder as Registry['marketing.show']['types'],
   },
+  'marketing.sitemap': {
+    methods: ["GET","HEAD"],
+    pattern: '/sitemap.xml',
+    tokens: [{"old":"/sitemap.xml","type":0,"val":"sitemap.xml","end":""}],
+    types: placeholder as Registry['marketing.sitemap']['types'],
+  },
   'marketing.mentions_legales': {
     methods: ["GET","HEAD"],
     pattern: '/mentions-legales',

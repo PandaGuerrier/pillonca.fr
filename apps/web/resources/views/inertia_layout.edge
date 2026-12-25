@@ -7,38 +7,31 @@
 
     <!-- Favicons -->
     <link rel="icon" type="image/png" href="{{ asset('resources/images/favicon.png')}}">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.json" />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content="#f7f4ee" />
 
     <!-- SEO -->
-    <meta name="description" content="Menuisier artisan basé à Saint-Palais-de-Négrignac (17210). Création sur mesure en bois : meubles, agencement intérieur, escaliers. Devis gratuit en Charente-Maritime." />
-    <meta name="keywords" content="menuisier, menuiserie, bois, artisan, sur mesure, Charente-Maritime, Saint-Palais-de-Négrignac, 17210, meubles sur mesure, agencement, escaliers, ébénisterie, Laurent Pillonca" />
+    <meta name="keywords" content="charpentier Charente-Maritime, charpentier 17, charpente bois, menuisier, pergola bois, auvent, abri de jardin, abri voiture, kiosque, terrasse bois, escalier, meubles sur mesure, Laurent Pillonca" />
     <meta name="author" content="Laurent Pillonca" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://pillonca.fr/" />
+    <meta name="robots" content="{{ page.component === 'marketing/show' ? 'index, follow, max-image-preview:large' : 'noindex, follow' }}" />
 
     <!-- Geo -->
     <meta name="geo.region" content="FR-17" />
-    <meta name="geo.placename" content="Saint-Palais-de-Négrignac" />
-    <meta name="geo.position" content="45.283;-0.367" />
-    <meta name="ICBM" content="45.283, -0.367" />
+    <meta name="geo.placename" content="Charente-Maritime" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://pillonca.fr/" />
-    <meta property="og:site_name" content="Pillonca Menuiserie" />
-    <meta property="og:title" content="Laurent Pillonca — Menuisier Artisan | Charente-Maritime (17)" />
-    <meta property="og:description" content="Création sur mesure en bois : meubles, agencement, escaliers. Artisan menuisier à Saint-Palais-de-Négrignac (17210)." />
+    <meta property="og:site_name" content="Laurent Pillonca, charpentier" />
     <meta property="og:image" content="https://pillonca.fr/og-image.jpg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Abri de jardin en bois réalisé par Laurent Pillonca" />
     <meta property="og:locale" content="fr_FR" />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Laurent Pillonca — Menuisier Artisan | Charente-Maritime (17)" />
-    <meta name="twitter:description" content="Création sur mesure en bois : meubles, agencement, escaliers. Artisan à Saint-Palais-de-Négrignac (17210)." />
     <meta name="twitter:image" content="https://pillonca.fr/og-image.jpg" />
 
     <!-- Structured data — LocalBusiness -->
@@ -46,9 +39,12 @@
     {
       "@context": "https://schema.org",
       "@type": "HomeAndConstructionBusiness",
-      "name": "Laurent Pillonca – Menuiserie",
-      "alternateName": "Pillonca Menuiserie",
-      "description": "Menuisier artisan spécialisé dans la création sur mesure en bois. Fabrication de meubles, agencement intérieur, escaliers et travaux de menuiserie en Charente-Maritime.",
+      "name": "Laurent Pillonca, charpentier",
+      "alternateName": [
+        "Laurent Pillonca",
+        "Pillonca Menuiserie"
+      ],
+      "description": "Charpentier en Charente-Maritime (17) : pergolas, auvents, abris de jardin, kiosques, terrasses, escaliers et meubles en bois sur mesure. Devis gratuit.",
       "url": "https://pillonca.fr",
       "telephone": "+33675374522",
       "email": "lpillonca29@gmail.com",
@@ -56,33 +52,91 @@
       "priceRange": "€€",
       "address": {
         "@type": "PostalAddress",
-        "addressLocality": "Saint-Palais-de-Négrignac",
-        "postalCode": "17210",
         "addressRegion": "Charente-Maritime",
         "addressCountry": "FR"
-      },
-      "geo": {
-        "@type": "GeoCoordinates",
-        "latitude": 45.283,
-        "longitude": -0.367
       },
       "areaServed": {
         "@type": "AdministrativeArea",
         "name": "Charente-Maritime"
       },
-      "knowsAbout": ["Menuiserie", "Ébénisterie", "Bois", "Agencement intérieur", "Meubles sur mesure", "Escaliers bois"],
+      "knowsAbout": [
+        "Charpente bois",
+        "Menuiserie",
+        "Pergolas",
+        "Auvents",
+        "Abris de jardin",
+        "Abris voiture",
+        "Kiosques",
+        "Terrasses en bois",
+        "Escaliers bois",
+        "Agencement intérieur",
+        "Meubles sur mesure"
+      ],
       "currenciesAccepted": "EUR",
       "paymentAccepted": "Chèque, Virement bancaire, Espèces",
       "openingHoursSpecification": {
         "@type": "OpeningHoursSpecification",
-        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday"
+        ],
         "opens": "08:00",
         "closes": "18:00"
+      },
+      "founder": {
+        "@type": "Person",
+        "name": "Laurent Pillonca",
+        "jobTitle": "Charpentier menuisier"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Charpente et menuiserie bois sur mesure",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Charpente et structures bois",
+              "description": "Pergolas, auvents, abris voiture et kiosques",
+              "areaServed": "Charente-Maritime"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Abris et cabanes",
+              "description": "Abris de jardin, cabanons, serres adossées et cabanes sur pilotis",
+              "areaServed": "Charente-Maritime"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Terrasses et jardin",
+              "description": "Terrasses en bois, marches, ponts et tables d’extérieur",
+              "areaServed": "Charente-Maritime"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Menuiserie et agencement",
+              "description": "Portes, escaliers, claustras, agencement intérieur et meubles",
+              "areaServed": "Charente-Maritime"
+            }
+          }
+        ]
       }
     }
     </script>
 
-    <title inertia>Laurent Pillonca — Menuisier Artisan</title>
+    <title inertia>Laurent Pillonca</title>
 
     @stack('dumper')
     @viteReactRefresh()
@@ -93,7 +147,7 @@
     ])
   </head>
 
-  <body class="min-h-screen w-screen font-sans">
+  <body class="min-h-screen w-full font-sans">
     @inertia()
   </body>
 

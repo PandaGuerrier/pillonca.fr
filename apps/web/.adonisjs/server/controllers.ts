@@ -13,6 +13,7 @@ export const controllers = {
   },
   marketing: {
     Marketing: () => import('#app/marketing/controllers/marketing_controller'),
+    Sitemap: () => import('#app/marketing/controllers/sitemap_controller'),
   },
   picture: {
     Pictures: () => import('#app/picture/controllers/pictures_controller'),

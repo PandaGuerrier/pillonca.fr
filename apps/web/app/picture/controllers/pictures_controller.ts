@@ -37,11 +37,18 @@ export default class PicturesController {
   public async store({ request, response }: HttpContext) {
     const payload = await request.validateUsing(createPictureValidator)
 
+    const file = await attachmentManager.createFromFile(payload.file)
+    const isActive = payload.isActive ?? true
+    const isHero = isActive && (payload.isHero ?? false)
+
+    if (isHero) await Picture.clearHero()
+
     await Picture.create({
       title: payload.title,
       description: payload.description ?? null,
-      isActive: payload.isActive ?? true,
-      file: await attachmentManager.createFromFile(payload.file),
+      isActive,
+      isHero,
+      file,
     })
 
     return response.redirect().toRoute('pictures.index')
@@ -55,10 +62,16 @@ export default class PicturesController {
       picture.file = await attachmentManager.createFromFile(payload.file)
     }
 
+    const isActive = payload.isActive ?? picture.isActive
+    const isHero = isActive && (payload.isHero ?? picture.isHero)
+
+    if (isHero && !picture.isHero) await Picture.clearHero()
+
     picture.merge({
       title: payload.title,
       description: payload.description ?? null,
-      isActive: payload.isActive ?? picture.isActive,
+      isActive,
+      isHero,
     })
 
     await picture.save()

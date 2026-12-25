@@ -1,20 +1,34 @@
 import type { InertiaProps } from '#core/ui/types'
 import type { Data } from '@generated/data'
 
+import { useState } from 'react'
 import { Head } from '@inertiajs/react'
+import { AnimatePresence } from 'motion/react'
 import HeaderSection from '#marketing/ui/components/header'
 import HeroSection from '#marketing/ui/components/hero'
+import GallerySection from '#marketing/ui/components/gallery'
+import ServicesSection from '#marketing/ui/components/services'
+import ContactSection from '#marketing/ui/components/contact'
+import { Lightbox } from '#marketing/ui/components/lightbox'
 import FooterSection from '#marketing/ui/components/footer'
 
 type PageProps = InertiaProps<{
   pictures: Data.Picture.Picture[]
 }>
 
-const TITLE = 'Laurent Pillonca — Menuisier Artisan | Charente-Maritime (17)'
+const TITLE = 'Charpentier en Charente-Maritime (17) | Laurent Pillonca'
 const DESCRIPTION =
-  'Menuisier artisan basé à Saint-Palais-de-Négrignac (17210). Création sur mesure en bois : meubles, agencement intérieur, escaliers. Devis gratuit en Charente-Maritime.'
+  'Charpentier en Charente-Maritime (17) : pergolas, auvents, abris de jardin, kiosques, terrasses, escaliers et meubles en bois sur mesure. Devis gratuit.'
 
 export default function Page({ pictures }: PageProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null)
+  const heroPictures = pictures.slice(0, 2)
+  const others = pictures.slice(1)
+  const open = (picture: Data.Picture.Picture) => setOpenIndex(pictures.indexOf(picture))
+
+  const step = (by: number) =>
+    setOpenIndex((i) => ((i ?? 0) + by + pictures.length) % pictures.length)
+
   return (
     <>
       <Head>
@@ -27,11 +41,28 @@ export default function Page({ pictures }: PageProps) {
         <meta name="twitter:description" content={DESCRIPTION} />
         <link rel="canonical" href="https://pillonca.fr/" />
       </Head>
-      <div className="dark flex flex-col h-screen overflow-hidden bg-black">
+      <div className="atelier min-h-screen bg-background text-foreground">
         <HeaderSection />
-        <main className="flex-1 min-h-0 overflow-y-auto md:overflow-hidden">
-          <HeroSection pictures={pictures} />
+        <main>
+          <HeroSection pictures={heroPictures} onOpen={open} />
+          {others.length > 0 || pictures.length === 0 ? (
+            <GallerySection pictures={others} onOpen={open} />
+          ) : null}
+          <ServicesSection />
+          <ContactSection />
         </main>
+        <FooterSection />
+        <AnimatePresence>
+          {openIndex !== null && (
+            <Lightbox
+              pictures={pictures}
+              index={openIndex}
+              onClose={() => setOpenIndex(null)}
+              onPrev={() => step(-1)}
+              onNext={() => step(1)}
+            />
+          )}
+        </AnimatePresence>
       </div>
     </>
   )
