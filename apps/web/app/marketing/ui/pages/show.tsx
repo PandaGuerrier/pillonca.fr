@@ -18,9 +18,9 @@ type PageProps = InertiaProps<{
   pictures: Data.Picture.Picture[]
 }>
 
-const TITLE = 'Charpentier en Charente-Maritime (17) | Laurent Pillonca'
+const TITLE = 'Menuisier à Saint-Palais-de-Négrignac (17210) | Laurent Pillonca'
 const DESCRIPTION =
-  'Charpentier en Charente-Maritime (17) : pergolas, auvents, abris de jardin, kiosques, terrasses, escaliers et meubles en bois sur mesure. Devis gratuit.'
+  'Menuisier intérieur et extérieur à Saint-Palais-de-Négrignac, Charente-Maritime (17210) : pergolas, auvents, abris de jardin, kiosques, terrasses, escaliers et meubles en bois sur mesure. Devis gratuit.'
 
 export default function Page({ pictures }: PageProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(null)

@@ -6,12 +6,15 @@ const NOUVELLE_AQUITAINE =
 const CHARENTE_MARITIME =
   'M60.3 121.0L61.2 120.5L61.1 121.1L63.4 121.5L63.6 122.4L59.5 121.2L59.0 120.3L60.2 120.0L60.4 120.4L59.8 120.7ZM66.0 118.6L68.6 117.4L69.1 117.3L68.7 118.3L69.1 118.6L71.1 118.0L72.1 118.8L72.0 120.2L73.0 120.8L74.2 122.7L75.3 122.5L76.2 123.3L79.6 124.0L79.7 124.5L81.5 125.0L82.7 127.0L81.7 127.5L82.2 129.3L81.7 130.5L80.6 131.0L80.3 130.4L79.5 130.3L79.0 130.8L77.7 130.8L76.7 131.9L77.4 131.8L78.0 133.7L77.2 134.5L77.9 134.5L79.4 135.9L79.0 136.6L79.9 136.8L80.1 139.5L79.2 140.3L80.1 140.6L79.5 141.3L79.7 141.9L81.5 141.8L82.4 142.2L82.4 143.2L84.2 143.8L83.9 144.9L84.2 145.3L83.5 145.6L83.5 146.5L82.7 146.0L81.1 146.7L78.7 145.0L78.0 145.3L77.4 144.1L77.5 142.7L75.0 142.0L75.0 141.2L72.6 141.3L70.5 137.4L68.2 135.6L67.9 134.8L64.2 132.6L64.1 130.9L65.9 130.4L65.6 129.0L66.4 128.8L67.0 127.0L66.5 126.1L67.2 125.6L66.0 122.9L64.4 122.0L64.8 120.9L66.3 119.8ZM64.0 129.4L61.8 126.8L61.4 124.8L64.2 126.3L64.3 127.5L65.0 128.5L64.3 130.4Z'
 
+/* Saint-Palais-de-Négrignac (45.2718 N, 0.2039 W) in the projection of the outlines above. */
+const WORKSHOP = { cx: 80.9, cy: 142.6 }
+
 export function ServiceAreaMap({ className }: { className?: string }) {
   return (
     <svg
       viewBox="0 0 240 232"
       role="img"
-      aria-label="Carte de France avec la Nouvelle-Aquitaine en couleur"
+      aria-label="Carte de France avec la Nouvelle-Aquitaine en couleur et un point sur Saint-Palais-de-Négrignac"
       className={className}
       strokeWidth={0.4}
       strokeLinejoin="round"
@@ -19,6 +22,7 @@ export function ServiceAreaMap({ className }: { className?: string }) {
       <path d={FRANCE} className="fill-background stroke-border" />
       <path d={NOUVELLE_AQUITAINE} className="fill-primary/15 stroke-primary/40" />
       <path d={CHARENTE_MARITIME} className="fill-primary/40" />
+      <circle {...WORKSHOP} r={2.2} strokeWidth={0.8} className="fill-primary stroke-background" />
     </svg>
   )
 }

@@ -3,7 +3,7 @@ export const CONTACT = {
   phoneHref: 'tel:+33675374522',
   email: 'lpillonca29@gmail.com',
   emailHref: 'mailto:lpillonca29@gmail.com',
-  location: 'Charente-Maritime',
+  location: 'Saint-Palais-de-Négrignac, Charente-Maritime (17210)',
 }
 
 export const FOCUS_RING =

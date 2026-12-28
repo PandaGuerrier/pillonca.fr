@@ -1,7 +1,7 @@
 const SERVICES = [
   {
-    title: 'Charpente et structures bois',
-    text: 'Pergolas, auvents de terrasse, abris voiture et kiosques. Je laisse la charpente apparente, avec des poteaux et des liens en bois assemblés sur mesure.',
+    title: 'Pergolas et structures bois',
+    text: 'Pergolas, auvents de terrasse, abris voiture et kiosques. Je laisse la structure apparente, avec des poteaux et des liens en bois assemblés sur mesure.',
   },
   {
     title: 'Abris et cabanes',
@@ -23,11 +23,11 @@ export default function ServicesSection() {
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-[4fr_8fr] lg:gap-8">
         <div>
           <h2 className="max-w-[16ch] font-display text-3xl font-medium leading-tight tracking-[-0.01em] md:text-4xl">
-            Charpente et menuiserie sur mesure
+            Menuiserie intérieure et extérieure sur mesure
           </h2>
           <p className="mt-4 max-w-[36rem] text-pretty leading-7 text-muted-foreground">
-            Je suis artisan du bois en Charente-Maritime (17). Je réalise des ouvrages en bois,
-            dehors comme à l’intérieur.
+            Je suis menuisier à Saint-Palais-de-Négrignac, en Charente-Maritime (17210). Je réalise
+            des ouvrages en bois, dehors comme à l’intérieur.
           </p>
         </div>
 
