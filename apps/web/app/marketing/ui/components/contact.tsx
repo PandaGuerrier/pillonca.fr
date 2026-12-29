@@ -16,9 +16,6 @@ export default function ContactSection() {
           <p className="mt-4 text-lg leading-7 text-muted-foreground">
             Je fais votre devis gratuitement, par téléphone ou par e-mail
           </p>
-          <p className="mt-2 text-lg leading-7 text-muted-foreground">
-            Je travaille dans toute la <span className="whitespace-nowrap">Nouvelle-Aquitaine</span>
-          </p>
         </div>
 
         <ul className="flex flex-col gap-4">
